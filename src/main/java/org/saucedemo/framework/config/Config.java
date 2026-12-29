@@ -27,9 +27,9 @@ public class Config {
         return value != null ? value : StringUtils.EMPTY;
     }
 
-    public static int getInt(String key) {
+    public static int getInt(String key, int defaultValue) {
         String value = PROPERTIES.getProperty(key);
-        return value != null ? Integer.parseInt(value) : 0;
+        return StringUtils.isBlank(value) ? defaultValue : Integer.parseInt(value);
     }
 
 

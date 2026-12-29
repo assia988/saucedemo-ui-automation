@@ -1,4 +1,4 @@
-package base;
+package org.saucedemo.tests.base;
 
 import org.openqa.selenium.WebDriver;
 import org.saucedemo.framework.config.Config;
@@ -12,14 +12,15 @@ import java.time.Duration;
 public class BaseTest {
     private static final String PAGE_LOAD_TIMEOUT_KEY = "page.load.timeout";
     private static final String URL_KEY = "url";
+    protected WebDriver driver;
 
     @BeforeMethod
     public void setup() {
-        WebDriver driver = DriverFactory.createDriver();
+        driver = DriverFactory.createDriver();
         DriverManager.setDriver(driver);
 
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(
-                Config.getInt(PAGE_LOAD_TIMEOUT_KEY)));
+                Config.getInt(PAGE_LOAD_TIMEOUT_KEY, 10)));
 
         driver.get(Config.get(URL_KEY));
 

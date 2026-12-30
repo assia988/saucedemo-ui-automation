@@ -1,4 +1,4 @@
-package org.saucedemo.tests.constants;
+package org.saucedemo.tests.data.constants;
 
 public final class TestMessages {
 

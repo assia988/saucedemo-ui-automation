@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.saucedemo.framework.config.Config;
 
 import java.time.Duration;
+import java.util.List;
 
 public final class WaitingUtils {
 
@@ -25,5 +26,9 @@ public final class WaitingUtils {
                 .until(ExpectedConditions.urlContains(fraction));
     }
 
+    public static List<WebElement> waitUntilAllVisible(WebDriver driver, By locator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT))
+                .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+    }
 
 }

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Sauce Labs Backpack",
+    "description": "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+    "price": 29.99
+  },
+  {
+    "name": "Sauce Labs Bike Light",
+    "description": "",
+    "price": 9.99
+  },
+  {
+    "name": "Sauce Labs Bolt T-Shirt",
+    "description": "",
+    "price": 15.99
+  },
+  {
+    "name": "Sauce Labs Fleece Jacket",
+    "description": "",
+    "price": 49.99
+  },
+  {
+    "name": "Sauce Labs Onesie",
+    "description": "",
+    "price": 7.99
+  },
+  {
+    "name": "Test.allTheThings() T-Shirt (Red)",
+    "description": "",
+    "price": 15.99
+  }
+]

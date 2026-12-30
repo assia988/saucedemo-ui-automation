@@ -3,7 +3,7 @@ package org.saucedemo.tests.uitests;
 import org.saucedemo.framework.pages.InventoryPage;
 import org.saucedemo.framework.pages.LoginPage;
 import org.saucedemo.tests.base.BaseTest;
-import org.saucedemo.tests.data.LoginDataProvider;
+import org.saucedemo.tests.data.providers.LoginDataProvider;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

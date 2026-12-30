@@ -19,6 +19,7 @@ public class BaseTest {
         driver = DriverFactory.createDriver();
         DriverManager.setDriver(driver);
 
+        //Prevent navigation from hanging indefinitely
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(
                 Config.getInt(PAGE_LOAD_TIMEOUT_KEY, 10)));
 

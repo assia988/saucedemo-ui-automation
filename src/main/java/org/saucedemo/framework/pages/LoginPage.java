@@ -47,10 +47,15 @@ public class LoginPage {
         login().click();
         return this;
     }
+
     public String getLoginErrorMessage() {
         return WaitingUtils.waitUntilVisible(driver, errorMessageLocator).getText();
     }
 
-
+    public InventoryPage loginAs(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        return clickLogin();
+    }
 
 }

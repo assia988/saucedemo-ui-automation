@@ -1,15 +1,16 @@
-package org.saucedemo.tests.data;
+package org.saucedemo.tests.data.providers;
 
 import org.testng.annotations.DataProvider;
 
-import static org.saucedemo.tests.constants.TestMessages.*;
+import static org.saucedemo.tests.data.constants.TestMessages.*;
 
 public class LoginDataProvider {
 
     @DataProvider(name="validLoginData")
     public static Object[][] getValidLoginData() {
         return new Object[][] {
-                {"standard_user","secret_sauce"}
+                {"standard_user","secret_sauce"},
+                {"performance_glitch_user","secret_sauce"}
         };
     }
 

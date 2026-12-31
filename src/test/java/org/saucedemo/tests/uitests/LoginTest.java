@@ -1,11 +1,14 @@
 package org.saucedemo.tests.uitests;
 
+import org.saucedemo.framework.config.Config;
 import org.saucedemo.framework.pages.InventoryPage;
 import org.saucedemo.framework.pages.LoginPage;
 import org.saucedemo.tests.base.BaseTest;
 import org.saucedemo.tests.data.providers.LoginDataProvider;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import static org.saucedemo.tests.data.constants.TestMessages.REQUIRED_LOGIN_MESSAGE;
 
 
 public class LoginTest extends BaseTest {
@@ -27,6 +30,16 @@ public class LoginTest extends BaseTest {
                 .enterPassword(password)
                 .clickLoginExpectingError();
         Assert.assertEquals(loginPage.getLoginErrorMessage(), errorMessage);
+
+    }
+
+    @Test
+    public void testAccessToInventoryPageAsGuestDisplaysError() {
+        driver.get(Config.get(URL_KEY) + "inventory.html");
+
+        var loginPage = new LoginPage(driver);
+        Assert.assertEquals(loginPage.getLoginErrorMessage(),
+                REQUIRED_LOGIN_MESSAGE);
 
     }
 

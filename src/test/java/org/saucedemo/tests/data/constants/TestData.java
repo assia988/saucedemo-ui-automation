@@ -11,8 +11,11 @@ public final class TestData {
 
     public static final class Products {
         public static final String BACKPACK = "Sauce Labs Backpack";
+        public static final String BIKE_LIGHT = "Sauce Labs Bike Light";
+        public static final String FLEECE_JACKET = "Sauce Labs Fleece Jacket";
         public static final String ADD_TO_CART = "Add to cart";
         public static final String CURRENCY = "$";
+        public static final String INVENTORY_SECONDARY_HEADER_TITLE = "Products";
 
     }
 

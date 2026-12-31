@@ -11,7 +11,7 @@ import java.time.Duration;
 
 public class BaseTest {
     private static final String PAGE_LOAD_TIMEOUT_KEY = "page.load.timeout";
-    private static final String URL_KEY = "url";
+    protected static final String URL_KEY = "url";
     protected WebDriver driver;
 
     @BeforeMethod

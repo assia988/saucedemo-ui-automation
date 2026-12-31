@@ -8,10 +8,10 @@ import org.saucedemo.framework.waits.WaitingUtils;
 public class LoginPage {
     private final WebDriver driver;
 
-    private static final By usernameLocator = By.id("user-name");
-    private static final By passwordLocator = By.id("password");
-    private static final By loginLocator = By.id("login-button");
-    private static final By errorMessageLocator = By.cssSelector("[data-test='error']");
+    private By usernameLocator = By.id("user-name");
+    private By passwordLocator = By.id("password");
+    private By loginLocator = By.id("login-button");
+    private By errorMessageLocator = By.cssSelector("[data-test='error']");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;

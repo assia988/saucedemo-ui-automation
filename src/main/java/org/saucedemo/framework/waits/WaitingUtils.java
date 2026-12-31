@@ -31,4 +31,14 @@ public final class WaitingUtils {
                 .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
+    public static WebElement waitUntilClickable(WebDriver driver, By locator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT))
+                .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    public static void waitUntilInvisible(WebDriver driver, By locator) {
+        new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT))
+                .until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
 }

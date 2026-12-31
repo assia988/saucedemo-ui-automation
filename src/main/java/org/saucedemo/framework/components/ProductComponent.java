@@ -1,17 +1,20 @@
-package org.saucedemo.framework.models;
+package org.saucedemo.framework.components;
 
 
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.math.BigDecimal;
 
-public class ProductComponent {
-    private final WebElement webElement;
+public abstract class ProductComponent {
+    protected final WebElement webElement;
+    protected final WebDriver driver;
 
-    public ProductComponent(WebElement webElement) {
+    public ProductComponent(WebDriver driver, WebElement webElement) {
         this.webElement = webElement;
+        this.driver = driver;
     }
 
     public String getName() {
@@ -26,18 +29,12 @@ public class ProductComponent {
         return webElement.findElement(By.cssSelector("[data-test='inventory-item-price']")).getText();
     }
 
-    public boolean isImageDisplayed() {
-        return webElement.findElement(By.cssSelector(".inventory_item_img img")).isDisplayed();
+    public abstract boolean isImageDisplayed();
 
-    }
+    public abstract String getAddToCartText();
 
-    public String getAddToCartText() {
-        return webElement.findElement(By.cssSelector("button[data-test^='add-to-cart-']")).getText();
-    }
-
-    public boolean isAddToCartEnabled() {
-        return webElement.findElement(By.cssSelector("button[data-test^='add-to-cart-']")).isEnabled();
-    }
+    public abstract boolean isAddToCartEnabled();
+    public abstract void clickAddToCart();
 
     public BigDecimal getPriceAsBigDecimal() {
         String price = getPrice();
